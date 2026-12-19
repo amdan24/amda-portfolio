@@ -5,79 +5,88 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Daniel Amon · Landschaftsplanung — Portfolio im Aufbau</title>
 <meta name="description" content="Daniel Amon, Landschaftsplanung und Landschaftsarchitektur (BOKU Wien). Das Portfolio wird gerade neu angelegt.">
-<meta name="theme-color" content="#EFEAE0">
+<meta name="theme-color" content="#CBD7EB">
 <link rel="canonical" href="https://amda.work/">
 <meta property="og:title" content="Daniel Amon · Landschaftsplanung">
 <meta property="og:description" content="Das Portfolio wird gerade neu angelegt. Hier wächst gerade etwas.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://amda.work/">
+<meta property="og:image" content="https://amda.work/bilder/raureif.jpg">
 <meta property="og:locale" content="de_AT">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="bilder/raureif.jpg">
 <link rel="stylesheet" href="schriften.css">
 <style>
 :root{
-  --bg:#EFEAE0; --wald:#1F2B16; --ink:#1B2614; --mid:#69705A; --moos:#5E7A2B; --blatt:#7E9A45; --traube:#4B3A55; --linie:rgba(31,43,22,.22);
+  --nebel:#CBD7EB; --nebel2:#C2CCDF; --dunst:#B4BBC7;
+  --tinte:#1A2230; --schiefer:#3E4D66; --frost:#F4F7FC; --mid:#4D5A6E; --linie:rgba(26,34,48,.2);
   --kopf:'Aileron','Helvetica Neue',Arial,sans-serif; --sans:'Montserrat','Helvetica Neue',Arial,sans-serif;
   --serif:'Playfair Display',Georgia,serif; --mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;
   --gut:clamp(22px,4.5vw,64px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%}
-body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;
-  min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;overflow-x:hidden}
+html{background:var(--nebel)}
+body{color:var(--tinte);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background:linear-gradient(180deg,var(--nebel) 0%,var(--nebel2) 58%,var(--dunst) 100%)}
 a{color:inherit}
 .mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mid)}
 
-header{display:flex;justify-content:space-between;align-items:center;padding:22px var(--gut)}
-.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--wald);font-weight:600;letter-spacing:-.01em}
-.logo span.kreis{width:34px;height:34px;border-radius:50%;background:var(--wald);color:var(--bg);display:grid;place-items:center;
-  font-family:var(--kopf);font-weight:800;font-size:.8rem;letter-spacing:0}
-.status{display:flex;align-items:center;gap:10px}
-.status i{width:8px;height:8px;border-radius:50%;background:var(--moos);box-shadow:0 0 0 0 rgba(94,122,43,.5);animation:puls 2.4s ease-out infinite}
-@keyframes puls{0%{box-shadow:0 0 0 0 rgba(94,122,43,.45)}80%,100%{box-shadow:0 0 0 12px rgba(94,122,43,0)}}
+.hero{position:relative;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden;isolation:isolate}
+.foto{position:absolute;top:0;right:0;bottom:0;width:62%;z-index:-1;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 18%,#000 42%);
+          mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 18%,#000 42%)}
+.foto img{width:100%;height:100%;object-fit:cover;object-position:50% 64%;display:block;
+  opacity:0;transform:scale(1.08);animation:atmen 24s ease-out forwards, einblenden 1.8s ease forwards}
+.foto::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(203,215,235,0) 60%,rgba(184,191,203,.55) 86%,rgba(180,187,199,.9) 100%)}
+@keyframes atmen{to{transform:scale(1)}}
+@keyframes einblenden{to{opacity:1}}
 
-main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:center;gap:clamp(24px,4vw,72px);
-  padding:clamp(12px,3vh,40px) var(--gut);max-width:1500px;width:100%;margin:0 auto}
-.text{max-width:46rem}
-.text .mono{display:block;margin-bottom:clamp(18px,3vh,30px);color:var(--moos)}
-h1{font-family:var(--kopf);font-weight:800;color:var(--wald);font-size:clamp(3.1rem,8.6vw,8.4rem);line-height:.9;letter-spacing:-.045em}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px var(--gut)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--tinte);font-weight:600;letter-spacing:-.01em}
+.logo .kreis{width:34px;height:34px;border-radius:50%;background:var(--tinte);color:var(--frost);display:grid;place-items:center;
+  font-family:var(--kopf);font-weight:800;font-size:.8rem}
+.status{display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;background:rgba(244,247,252,.6);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--tinte)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--schiefer);animation:puls 2.4s ease-out infinite}
+@keyframes puls{0%{box-shadow:0 0 0 0 rgba(62,77,102,.5)}80%,100%{box-shadow:0 0 0 12px rgba(62,77,102,0)}}
+
+main{display:flex;align-items:center;padding:clamp(10px,3vh,40px) var(--gut)}
+.text{max-width:40rem}
+.text>.mono{display:block;margin-bottom:clamp(16px,3vh,28px);color:var(--schiefer)}
+h1{font-family:var(--kopf);font-weight:800;color:var(--tinte);font-size:clamp(3.1rem,8.6vw,8.6rem);line-height:.9;letter-spacing:-.045em}
 .zeile{display:block;overflow:hidden;padding-bottom:.06em}
 .zeile>span{display:block;transform:translateY(105%);animation:hoch 1.1s cubic-bezier(.2,.8,.15,1) forwards}
 .zeile:nth-child(2)>span{animation-delay:.12s}
 @keyframes hoch{to{transform:none}}
-.untertitel{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--moos);
-  font-size:clamp(1.5rem,3.2vw,2.6rem);line-height:1.15;margin-top:clamp(16px,2.6vh,28px);opacity:0;animation:auf 1s .6s ease forwards}
-.text p.lauf{max-width:32rem;margin-top:clamp(16px,2.6vh,26px);font-size:clamp(.98rem,1.15vw,1.08rem);line-height:1.65;color:#3a4232;
+.untertitel{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--schiefer);
+  font-size:clamp(1.5rem,3.2vw,2.6rem);line-height:1.15;margin-top:clamp(14px,2.4vh,26px);opacity:0;animation:auf 1s .6s ease forwards}
+.lauf{max-width:31rem;margin-top:clamp(14px,2.4vh,24px);font-size:clamp(.98rem,1.15vw,1.08rem);line-height:1.65;color:#2B3546;
   opacity:0;animation:auf 1s .85s ease forwards}
-.aktion{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:clamp(22px,3.6vh,38px);opacity:0;animation:auf 1s 1.05s ease forwards}
+.aktion{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:clamp(20px,3.4vh,36px);opacity:0;animation:auf 1s 1.05s ease forwards}
 @keyframes auf{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.btn{position:relative;display:inline-flex;align-items:center;gap:12px;padding:15px 28px;border:1.5px solid var(--wald);border-radius:999px;
-  color:var(--wald);text-decoration:none;font-weight:500;overflow:hidden;isolation:isolate;transition:color .45s cubic-bezier(.7,0,.2,1)}
-.btn::before{content:"";position:absolute;inset:0;background:var(--wald);transform:translateY(101%);transition:transform .45s cubic-bezier(.7,0,.2,1);z-index:-1}
-.btn:hover,.btn:focus-visible{color:var(--bg)}.btn:hover::before,.btn:focus-visible::before{transform:none}
+.btn{position:relative;display:inline-flex;align-items:center;gap:12px;padding:15px 28px;border-radius:999px;background:var(--tinte);
+  color:var(--frost);text-decoration:none;font-weight:500;overflow:hidden;isolation:isolate;transition:color .45s cubic-bezier(.7,0,.2,1)}
+.btn::before{content:"";position:absolute;inset:0;background:var(--frost);transform:translateY(101%);transition:transform .45s cubic-bezier(.7,0,.2,1);z-index:-1}
+.btn:hover,.btn:focus-visible{color:var(--tinte)}.btn:hover::before,.btn:focus-visible::before{transform:none}
 .btn .pfeil{transition:transform .45s cubic-bezier(.7,0,.2,1)}.btn:hover .pfeil{transform:translateX(4px)}
-.aktion .mail{font-size:.95rem;color:var(--mid);text-decoration:none;border-bottom:1px solid var(--linie);padding-bottom:2px}
-.aktion .mail:hover{color:var(--wald);border-color:var(--wald)}
+.mail{font-size:.95rem;color:var(--tinte);text-decoration:none;border-bottom:1px solid var(--linie);padding-bottom:2px}
+.mail:hover{border-color:var(--tinte)}
 
-.bild{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;align-self:stretch;min-height:0;opacity:0;animation:auf 1.4s .3s ease forwards}
-.rahmen{position:relative;height:min(70svh,640px);aspect-ratio:676/1100;max-width:100%;border-radius:999px 999px 18px 18px;overflow:hidden;background:#d9dcd8;
-  box-shadow:0 30px 60px -30px rgba(31,43,22,.45)}
-.rahmen img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;display:block;transform:scale(1.12);animation:atmen 22s 0s ease-out forwards}
-@keyframes atmen{to{transform:scale(1)}}
-.bild figcaption{color:var(--mid)}
-
-footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 24px;padding:20px var(--gut) 24px;
-  border-top:1px solid var(--linie);margin:0 var(--gut);padding-left:0;padding-right:0}
+footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 24px;margin:0 var(--gut);padding:18px 0 22px;
+  border-top:1px solid rgba(26,34,48,.22);color:var(--tinte)}
 footer nav{display:flex;gap:22px}
-footer a{text-decoration:none}footer a:hover{color:var(--wald)}
+footer a{text-decoration:none}footer a:hover{text-decoration:underline}
+footer>span,footer a{color:var(--tinte)}
 
 @media (max-width:52rem){
-  main{grid-template-columns:1fr;gap:8px;padding-top:4px}
-  .bild{order:-1;align-self:auto;gap:8px;margin-bottom:14px}
-  .rahmen{height:auto;width:100%;aspect-ratio:auto;height:34svh;border-radius:180px 180px 14px 14px}
-  .bild figcaption{display:none}
+  .foto{width:100%;bottom:auto;height:66%;
+    -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}
+  .foto img{object-position:72% 74%}
+  .foto::after{background:linear-gradient(180deg,rgba(203,215,235,.25) 0%,rgba(203,215,235,0) 18%,rgba(203,215,235,0) 40%,rgba(203,215,235,.7) 75%,rgba(203,215,235,.9) 100%)}
+  main{align-items:flex-end;padding-bottom:28px}
   .status .lang{display:none}
-  .text .mono{letter-spacing:.06em;font-size:.66rem}
+  .text>.mono{display:inline-block;letter-spacing:.06em;font-size:.64rem;padding:6px 11px;border-radius:999px;background:rgba(244,247,252,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--tinte)}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}
@@ -85,33 +94,32 @@ footer a{text-decoration:none}footer a:hover{color:var(--wald)}
 </style>
 </head>
 <body>
-<header>
-  <a class="logo" href="/" aria-label="Daniel Amon, Startseite"><span class="kreis">DA</span>amda.work</a>
-  <div class="status mono"><i aria-hidden="true"></i><span>Im Aufbau<span class="lang"> · 2026/27</span></span></div>
-</header>
+<div class="hero">
+  <div class="foto" aria-hidden="true"><img src="bilder/raureif.jpg" alt=""></div>
 
-<main>
-  <section class="text">
-    <span class="mono">Landschaftsplanung · Landschaftsarchitektur</span>
-    <h1><span class="zeile"><span>Daniel</span></span><span class="zeile"><span>Amon</span></span></h1>
-    <p class="untertitel">Hier wächst gerade etwas.</p>
-    <p class="lauf">Mein Portfolio wird gerade neu angelegt: Entwürfe, GIS-Arbeiten, Zeichnungen und Ideen für Landschaft und öffentlichen Raum. Wie unter dem Raureif ruht manches noch und kommt bald ans Licht. Bis dahin freue ich mich über eine Nachricht.</p>
-    <div class="aktion">
-      <a class="btn" href="mailto:amondaniel@live.at?subject=Anfrage%20%C3%BCber%20amda.work">Schreib mir <span class="pfeil" aria-hidden="true">→</span></a>
-      <a class="mail" href="mailto:amondaniel@live.at">amondaniel@live.at</a>
-    </div>
-  </section>
+  <header>
+    <a class="logo" href="/" aria-label="Daniel Amon, Startseite"><span class="kreis">DA</span>amda.work</a>
+    <div class="status mono"><i aria-hidden="true"></i><span>Im Aufbau<span class="lang"> · 2026/27</span></span></div>
+  </header>
 
-  <figure class="bild">
-    <div class="rahmen"><img src="bilder/raureif.jpg" width="676" height="1500" alt="Feldweg im Nebel, Sträucher voller Raureif"></div>
-    <figcaption class="mono">Raureif · Winter</figcaption>
-  </figure>
-</main>
+  <main>
+    <section class="text">
+      <span class="mono">Landschaftsplanung · Landschaftsarchitektur</span>
+      <h1><span class="zeile"><span>Daniel</span></span><span class="zeile"><span>Amon</span></span></h1>
+      <p class="untertitel">Hier wächst gerade etwas.</p>
+      <p class="lauf">Mein Portfolio wird gerade neu angelegt: Entwürfe, GIS-Arbeiten, Zeichnungen und Ideen für Landschaft und öffentlichen Raum. Wie unter dem Raureif ruht manches noch und kommt bald ans Licht. Bis dahin freue ich mich über eine Nachricht.</p>
+      <div class="aktion">
+        <a class="btn" href="mailto:amondaniel@live.at?subject=Anfrage%20%C3%BCber%20amda.work">Schreib mir <span class="pfeil" aria-hidden="true">→</span></a>
+        <a class="mail" href="mailto:amondaniel@live.at">amondaniel@live.at</a>
+      </div>
+    </section>
+  </main>
 
-<footer class="mono">
-  <span>Gobelsburg · Niederösterreich</span>
-  <nav><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
-  <span>© 2026 Daniel Amon</span>
-</footer>
+  <footer class="mono">
+    <span>Gobelsburg · Niederösterreich</span>
+    <nav><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <span>© 2026 Daniel Amon</span>
+  </footer>
+</div>
 </body>
 </html>
